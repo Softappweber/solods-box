@@ -166,7 +166,6 @@
       await loadScript('https://accounts.google.com/gsi/client');
 
       var modules = [
-        './solods-pro.js',
         './solods-sidebar.js',
         './solods-theater.js',
         './solods-themes.js',
