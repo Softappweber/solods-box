@@ -185,7 +185,6 @@ button.primary:hover{transform:translateY(-2px)}
 <section id="links" class="panel"><h2>🔗 Links</h2><div class="field"><input id="linkTitle" placeholder="Title"></div><div class="field"><input id="linkUrl" placeholder="https://example.com"></div><button class="primary" onclick="saveLink()">Save Link</button><div id="linksList"></div></section>
 <section id="files" class="panel"><h2>📁 Files</h2><div class="filebox" onclick="document.getElementById('fileInput').click()"><div class="filebox-label">Click to choose files</div><input id="fileInput" type="file" multiple onchange="showSelectedFiles('fileInput','fileFileNames')"></div><div id="fileFileNames" style="margin-bottom:12px;font-size:13px;color:var(--text2);"></div><button class="primary" onclick="uploadFiles('fileInput','files')">Upload Files</button><div id="filesList"></div></section>
 </div>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 const GOOGLE_CLIENT_ID = '703347850795-5qf6vc6nkf4jlip1ojlf0hrr36lm409e.apps.googleusercontent.com';
 const GOOGLE_SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/userinfo.profile';
@@ -205,34 +204,15 @@ const savedTheme = localStorage.getItem('theme') || 'dark';
 document.documentElement.setAttribute('data-theme', savedTheme);
 document.getElementById('themeSelect').value = savedTheme;
 
-(async function loadConfig(){
-  const params = new URLSearchParams(window.location.search);
-  userName = params.get('user') || 'test';
-  try{
-    const script = document.createElement('script');
-    script.src = './' + userName + '/config.js';
-    script.onload = () => {
-      if (typeof USER_CONFIG === 'undefined' || !USER_CONFIG.apiUrl) {
-        alert('Customer config.js is missing apiUrl.');
-        showConnect();
-        return;
-      }
-      API_URL = USER_CONFIG.apiUrl;
-      // Prepare a short-lived server-issued OAuth state before the user clicks.
-      // This keeps the Google popup request inside the original click gesture.
-      fetchOAuthState().catch(error => console.warn('OAuth state preparation:', error.message));
-      // Always ask the backend to validate the saved customer token.
-      // Browser localStorage alone cannot tell whether Google's short-lived
-      // access token has expired or been revoked.
-      checkLogin();
-    };
-    script.onerror = () => {
-      alert('Could not load ./'+userName+'/config.js. Check that this customer folder and config.js exist in the GitHub repository.');
-      showConnect();
-    };
-    document.body.appendChild(script);
-  }catch(e){ checkLogin(); }
-})();
+// Called only by access-gate.js after the Apps Script allowlist approves
+// this customer. Do not call this function directly from another script.
+window.solodsStartDashboard = function(){
+  // Prepare the short-lived OAuth state and validate the saved login.
+  fetchOAuthState().catch(error =>
+    console.warn('OAuth state preparation:', error.message)
+  );
+  checkLogin();
+};
 
 
 function fetchOAuthState(){
@@ -749,45 +729,47 @@ function toBase64(file){
 function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
 function escAttr(s){return esc(s)}
 </script>
+<script src="./access-gate.js"></script>
 
-<script src="./solods-pro.js" defer></script>
 
-  <script src="./solods-sidebar.js" defer></script>
 
-  <script src="./solods-theater.js" defer></script>
 
-  <script src="./solods-themes.js" defer></script>
-
-  <script src="./solods-file-drop.js" defer></script>
-
-  <script src="./solods-live-studio.js" defer></script>
   
-  <script src="./solods-world-radio.js" defer></script>
 
-  <script src="./solods-premium-sidebar.js" defer></script>
-
-  <script src="./solods-utility-studio.js" defer></script>
-
-  <script src="./solods-learning-world.js" defer></script>
-
-  <script src="./solods-global-news.js" defer></script>
-
-  <script src="./solods-music-world.js" defer></script>
-
-  <script src="./solods-scan-pro.js" defer></script>
-<script src="./solods-one-click-mail.js" defer></script>
-
-  <script src="./solods-qr-studio.js" defer></script>
   
-<script src="./solods-digital-library.js" defer></script>
 
-  <script src="./solods-file-toolkit.js" defer></script>
-<script src="./solods-developer-world.js" defer></script>
+  
 
- <script src="./solods-personal-workspace.js" defer></script>
-<script src="./solods-world-explorer.js" defer></script>
+  
 
-  <script src="./solods-sidebar-drive-guard.js"></script>
+  
+  
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  
+  
+
+
+  
+
+
+ 
+
+
+  
   
   
 </body>
