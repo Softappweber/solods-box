@@ -1,4 +1,4 @@
 const USER_CONFIG = {
   name: "sushant",
-  apiUrl: "https://script.google.com/macros/s/AKfycbxGU6-K4SHl7maHR465N29_nE7q3U1OvXPpeGTmcqPIONgK4AF4lftvPCZmHn7L1PqWcA/exec"
+  apiUrl: "https://script.google.com/macros/s/AKfycby3Oau6EzlXnaucvae7OUmqStOoW8C1ZxsNpiP_LK5uVkWDGX3PZrg76Xvb44E27LzyXw/exec"
 };
